@@ -5,7 +5,7 @@ Fixes Macs that are stuck with a stale or broken Microsoft Entra ID registration
 | Component | Runs on | Purpose |
 |---|---|---|
 | [`EntraID_registration_cleanup.sh`](./EntraID_registration_cleanup.sh) | The Mac (root, via a Jamf Pro policy) | Wipes all local Entra registration artifacts, then calls the runbook through a webhook, reinstalls Company Portal and reboots the Mac. |
-| [`Integrations_Jamf-Entra-ID-Device-Deregistration.ps1`](./Integrations_Jamf-Entra-ID-Device-Deregistration.ps1) | Azure Automation (PowerShell runbook) | Deletes the user's Platform SSO credentials and the stale Entra device object, and re-pushes the PSSO configuration profile through Jamf. |
+| [`Entra-ID-Device-Deregistration.ps1`](./Entra-ID-Device-Deregistration.ps1) | Azure Automation (PowerShell runbook) | Deletes the user's Platform SSO credentials and the stale Entra device object, and re-pushes the PSSO configuration profile through Jamf. |
 
 ---
 
@@ -132,7 +132,7 @@ The variable *names* themselves can be changed in the `$settingNames` map in the
 
 ### 5. Import the runbook and create the webhook
 
-1. **Runbooks → Create a runbook** → type **PowerShell**, runtime **7.x**. Paste the contents of `Integrations_Jamf-Entra-ID-Device-Deregistration.ps1`, then **Save** and **Publish**.
+1. **Runbooks → Create a runbook** → type **PowerShell**, runtime **7.x**. Paste the contents of `Entra-ID-Device-Deregistration.ps1`, then **Save** and **Publish**.
 2. **Webhooks → Add webhook**. Copy the **URL immediately**; it is shown only once and works as a password. Set an expiry date and put it in your calendar to rotate it.
 3. Test the runbook in the **Test pane** (use a test Mac). The `WebhookData` parameter takes:
 
